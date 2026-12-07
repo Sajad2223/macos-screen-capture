@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  This app is built WITHOUT the App Sandbox so it can write recordings to any
+	  user-selected folder (including ~/Downloads) without security-scoped
+	  bookmarks. Screen Recording and Microphone access are still gated by the
+	  system's TCC privacy prompts at runtime.
+
+	  To ship a sandboxed / Mac App Store build, set
+	  com.apple.security.app-sandbox to <true/> and keep the device entitlements
+	  below. You will then also need to use NSOpenPanel (Powerbox) for the save
+	  location, which this app already does.
+	-->
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+</dict>
+</plist>
